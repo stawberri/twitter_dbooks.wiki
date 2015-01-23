@@ -1,0 +1,3 @@
+In this installation guide, you'll learn how to make your very own @_dbooks bot with very little prior experience required! I say very little because it's not entirely true you don't need any prior experience--I won't be teaching you how to open new tabs, fill out forms, and go to different links, for instance.
+
+To create your own @_dbooks bot, you'll need a browser that can load multiple tabs (or windows, at least), some kind of text editor, and some time!
