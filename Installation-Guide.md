@@ -71,9 +71,58 @@ Once you're sure you're not working off of the wrong Twitter account, look back 
 
 You already have an existing Twitter App? If this is because you're updating or reinstalling from another copy of @_dbooks, please read my section about [deleting your Heroku app](#deleting-your-app), because you shouldn't run two copies of @_dbooks on the same bot at the same time.
 
-Otherwise, skim through my directions about new Twitter Apps until you figure out what to do with the keys and secrets you probably already know how to find.
+Otherwise, skim through my directions about new Twitter Apps (in this next section) until you figure out what to do with the keys and secrets you probably already know how to find.
 
 ### New Twitter App
+
+Once you have a new Twitter account all registered and stuff, head over to [Twitter's Application Management page](https://apps.twitter.com/) to [create a new app](https://apps.twitter.com/app/new) (or find an existing one). Don't worry too much about what you put into those boxes, because they're mainly for apps that are for other people to use. You're just making an app for a bot to use. For example, if you don't have a Website to type into Website, just type in `http://twitter.com/`.
+
+You should end up on your new Twitter App's Details page. Head over to its "Permissions" tab. Go ahead and set it to "Read, Write, and Access direct messages," to give your app lotsa permissions. That's one of the reasons why you should have made a new account for your bot! Make sure you save your settings. Your bot can't do anything if it can only read timelines!
+
+![Twitter Permissions](https://cloud.githubusercontent.com/assets/9897819/5621066/99dd26f6-94e6-11e4-8376-a99a7f43a49c.jpg)
+
+Now head over to your app's "Keys and Access Tokens" tab. You should see two rows of random characters that you can use to fill out part of your Heroku deployment form now! Just copy your Consumer Key and Secret and use them to fill out `%twitter_key:` and `%twitter_secret:`, in your settings.
+
+Scroll down a bit to "Your Access Token" and click "Create my Access Token" if you need to. Ensure that your "Access Level" says that your app can write (at least), and then copy your Access Token and Secret over to `%twitter_token` and `%twitter_token_secret`, respectively! If your access token does not have a write access level, you'll need to make sure your permissions are set correctly, and then click on "Regenerate My Access Token and Token Secret" to update your access token.
+
+Note that you can't *just* edit your app's permissions. You also need to regenerate your access token afterward. If this wasn't the case, then bad guys could ask you to allow their apps to read your tweets, and then once you do so, they can secretly change their apps to be able to tweet on your behalf. You wouldn't want that!
+
+![Twitter Settings](https://cloud.githubusercontent.com/assets/9897819/5625719/397b7e3a-9535-11e4-9603-f8b6d5ad8d9a.jpg)
+
+## Danbooru Login Settings
+
+Well, now that you're done with your Twitter settings, it's time to tell your bot where to get pictures from! @_dbooks was made with Danbooru in mind, but it also has some limited support for Gelbooru and websites based on its APIs (like Safebooru)!
+
+So, which would you like your bot to use?
+
+* [Danbooru](#using-danbooru)
+  - **The site @_dbooks was built for**
+  - **More powerful search metatags**
+  - **Enabled by default**
+  - *Only supports a limited number of tags per search*
+  - *API request limit*
+
+* [Gelbooru API](#using-gelbooru)
+  - **Is also safebooru's api**
+  - **Unlimited search tags**
+  - **Unlimited API requests (as far as I know)**
+  - *Tweet output isn't as polished*
+
+### Using Danbooru
+
+If you don't want to log in and you're okay with only being able to search for two tags, you're done! You can just skip ahead to [starting your app](#starting-your-app)!
+
+Being logged in is entirely optional, but even basic accounts have a greatly increased API request cap over non-logged in accounts! Basically, for your image tweeting bot to work, it'll have to go and look at Danbooru a lot (multiple times just to tweet one picture). Each time it looks at Danbooru, it uses up one "request." If your bot looks at Danbooru too many times in a really short timeframe, Danbooru will get embarrassed and refuse to let your bot look at it any more for a while! If you have an account, though, Danbooru will feel more familiar around your bot and be glad to let it look at it more!
+
+After you [sign up for Danbooru](https://danbooru.donmai.us/users/new), just set `%danbooru_login:` to your login name and then head over to your profile. You'll find your "API Key" somewhere on there, and then you can set `%danbooru_api_key:` to match it!
+
+Oh, and just in case you might use your account more later on, you might want to remember ***not*** to use the same login name on Danbooru as you do elsewhere, unless you're an exhibitionist!
+
+Filled out those two things? Great! It's time to [get your bot running](#starting-your-app)!
+
+### Using Gelbooru
+
+## Starting your App
 
 ## Heroku Settings
 
