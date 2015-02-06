@@ -1,36 +1,70 @@
-In this installation guide, you'll learn how to make your very own @_dbooks bot with very little prior experience required! I say very little because it's not entirely true you don't need any prior experience--I won't be teaching you how to open new tabs, fill out forms, and go to different links, for instance.
+To create your own @_dbooks bot, you'll need a browser that can load multiple tabs (or windows, at least) and some kind of text editor. My guide won't walk you through the entire process of creating a bot step by step, but it should be enough for you to figure it out! If you still need help, feel free to let me know on Twitter!
 
-To create your own @_dbooks bot, you'll need a browser that can load multiple tabs (or windows, at least) and some kind of text editor.
+<!-- MarkdownTOC -->
 
-## Getting Started
+- [Heroku](#heroku)
+  - [App Name](#app-name)
+  - [Region](#region)
+  - [Env: DBOOKS](#env-dbooks)
+- [%tags](#%tags)
+- [Twitter](#twitter)
+  - [Existing Twitter App](#existing-twitter-app)
+  - [New Twitter App](#new-twitter-app)
+- [Danbooru Login Settings](#danbooru-login-settings)
+  - [Using Danbooru](#using-danbooru)
+  - [Using Gelbooru](#using-gelbooru)
+- [Starting your App](#starting-your-app)
+- [Heroku Settings](#heroku-settings)
+  - [Deleting Your App](#deleting-your-app)
 
-To start off, open this pretty purple link in a new tab. You can also find one in @_dbooks's main [README.md](https://github.com/Stawberri/twitter_dbooks/blob/master/README.md), but here it is so you don't have to go there!
+<!-- /MarkdownTOC -->
 
-[![Deploy to Heroku](https://www.herokucdn.com/deploy/button.svg)](https://heroku.com/deploy?template=https%3A%2F%2Fgithub.com%2FStawberri%2Ftwitter_dbooks%2Ftree%2Furgh)
 
-Once you do, you'll find yourself on a page that asks you for three things.
+## Heroku
 
-### App Name
+### Deployment
+
+![Deploy to Heroku](https://cloud.githubusercontent.com/assets/9897819/6088005/e9d5ae56-ae06-11e4-9bec-101760580a45.jpg)
+
+#### App Name
 
 As the page states, this is completely optional. It doesn't matter what you type here, as long as it isn't already taken. I could be wrong, but I don't think anyone will be able to see this unless you show them. you can change it later.
 
-### Region
+#### Region
+
 This is where Heroku will host your app. I don't know much about this, but I don't think it really makes much of a difference.
 
-### Env: DBOOKS
-This is where your bot's settings will go! You might notice that this is a rather small box, and you do have quite some stuff you'll be typing into it, which is why you need a text editor to set up your new bot. You'll type your settings into that, and then copy and paste them into this box!
+#### Env: DBOOKS
 
-Before you can start setting your bot, you'll need to learn how this setting box works. You will type your settings in the form of space-separated %tags, like this:
+This is where your bot's settings will go! You might notice that this is a rather small box, and you do have quite some stuff you'll be typing into it, so you might want to use a text editor to type up all of your settings first. Most of this guide is about important %tags you'll need to (or at least want to) set, so skip down to read it, then come back to learn how to launch your bot!
+
+### Launching
+
+![Edit Dynos](https://cloud.githubusercontent.com/assets/9897819/5611557/f2d29b70-947c-11e4-8caa-1fe7cd313edd.jpg)
+
+Head over to your app's Heroku control panel. If you just finished creating your app, you can get there by clicking "make your first edit." Then ensure you're on your app's "Resources" tab.
+
+Click "Edit" to edit your dynos, set your app's `worker` dyno to 1X:1, and then save.
+
+![Saving Dyno Settings](https://cloud.githubusercontent.com/assets/9897819/5611611/8a697fc6-947d-11e4-9357-688c854dbd1c.jpg)
+
+Your bot should start.
+
+## %tags
+
+@_dbooks bots are configured entirely through %tags. They're space-separated words starting in `%` that look something like this:
 
 ```
 %tag1:a %tag2:fancy %tag3:bot
 ```
 
-If you want to set up multiple bots, you would separate these groups of settings with a comma:
+There are two places where they can go.
 
-```
-%tag1:here's %tag2:bot %tag3:one, %tag1:and %tag2:bot %tag3:two
-```
+* Your `DBOOKS` environment variable.
+  This is what you set when you create your bot. You can also find it later in your app's Heroku control panel. You should use this variable for %tags that you won't change often or tags that you would want to keep secret, like your Twitter and Danbooru account details.
+
+* Your bot's Twitter profile.
+  Just add `@_dbooks` to the end of your bot's Twitter profile, and add in %tags behind it. Any changes you need will just work right away when your bot is running, so you don't need to wait for your bot to restart or anything!
 
 There are two types of %tags you'll be putting into these settings. The first type are simply called %tags, and their format is pretty simple:
 
@@ -58,24 +92,11 @@ This would set your bot's `%owner` setting to `stawbewwi`, turn on its `%no_dele
 
 ## Twitter
 
-Now that you understand how %tags work, you're going to make some to teach your bot how to log in! First, you should [make a new Twitter account](https://twitter.com/signup) for your new bot if you haven't already. It wouldn't be a very good idea to have your Twitter bot tweet from your own Twitter account, because you might end up in little tweeting wars fighting over who gets to tweet!
+First, you should [make a new Twitter account](https://twitter.com/signup) for your new bot if you haven't already. It wouldn't be a very good idea to have your Twitter bot tweet from your own Twitter account, because you might end up in little tweeting wars fighting over who gets to tweet!
 
 Next, head over to [Twitter's Apps site](https://twitter.com/login?redirect_after_login=https%3A//apps.twitter.com/), log in if you need to, and ensure that you're logged into your bot's Twitter account by glancing at your super cute/pretty/cool/whatever avatar in your browser window's top right.
 
-Once you're sure you're not working off of the wrong Twitter account, look back at the center of the page you're on. Do you already have a Twitter App you're planning to use for your bot?
-
-* [Yes, I do.](#existing-twitter-app)
-* [Nope, not yet.](#new-twitter-app)
-
-### Existing Twitter App
-
-You already have an existing Twitter App? If this is because you're updating or reinstalling from another copy of @_dbooks, please read my section about [deleting your Heroku app](#deleting-your-app), because you shouldn't run two copies of @_dbooks on the same bot at the same time.
-
-Otherwise, skim through my directions about new Twitter Apps (in this next section) until you figure out what to do with the keys and secrets you probably already know how to find.
-
-### New Twitter App
-
-Once you have a new Twitter account all registered and stuff, head over to [Twitter's Application Management page](https://apps.twitter.com/) to [create a new app](https://apps.twitter.com/app/new) (or find an existing one). Don't worry too much about what you put into those boxes, because they're mainly for apps that are for other people to use. You're just making an app for a bot to use. For example, if you don't have a Website to type into Website, just type in `http://twitter.com/`.
+Next, [create a new app](https://apps.twitter.com/app/new) (or find an existing one). Don't worry too much about what you put into those boxes, because they're mainly for apps that are for other people to use. You're just making an app for a bot to use. For example, if you don't have a Website to type into Website, just type in `http://twitter.com/`.
 
 You should end up on your new Twitter App's Details page. Head over to its "Permissions" tab. Go ahead and set it to "Read, Write, and Access direct messages," to give your app lotsa permissions. That's one of the reasons why you should have made a new account for your bot! Make sure you save your settings. Your bot can't do anything if it can only read timelines!
 
@@ -89,20 +110,18 @@ Note that you can't *just* edit your app's permissions. You also need to regener
 
 ![Twitter Settings](https://cloud.githubusercontent.com/assets/9897819/5625719/397b7e3a-9535-11e4-9603-f8b6d5ad8d9a.jpg)
 
-## Danbooru Login Settings
+## Image Catalog
 
-Well, now that you're done with your Twitter settings, it's time to tell your bot where to get pictures from! @_dbooks was made with Danbooru in mind, but it also has some limited support for Gelbooru and websites based on its APIs (like Safebooru)!
+@_dbooks was made with Danbooru in mind, but it also has some limited support for Gelbooru and websites based on its APIs (like Safebooru). You can't use both at the same time (though you can switch at any time by editing your bot's profile).
 
-So, which would you like your bot to use?
-
-* [Danbooru](#using-danbooru)
+* Danbooru
   - **The site @_dbooks was built for**
   - **More powerful search metatags**
   - **Enabled by default**
   - *Only supports a limited number of tags per search*
   - *API request limit*
 
-* [Gelbooru API](#using-gelbooru)
+* Gelbooru API
   - **Is also safebooru's api**
   - **Unlimited search tags**
   - **Unlimited API requests (as far as I know)**
@@ -110,7 +129,7 @@ So, which would you like your bot to use?
 
 ### Using Danbooru
 
-If you don't want to log in and you're okay with only being able to search for two tags, you're done! You can just skip ahead to [starting your app](#starting-your-app)!
+If you don't want to log in and you're okay with only being able to search for two tags, you're done!
 
 Being logged in is entirely optional, but even basic accounts have a greatly increased API request cap over non-logged in accounts! Basically, for your image tweeting bot to work, it'll have to go and look at Danbooru a lot (multiple times just to tweet one picture). Each time it looks at Danbooru, it uses up one "request." If your bot looks at Danbooru too many times in a really short timeframe, Danbooru will get embarrassed and refuse to let your bot look at it any more for a while! If you have an account, though, Danbooru will feel more familiar around your bot and be glad to let it look at it more!
 
@@ -118,12 +137,6 @@ After you [sign up for Danbooru](https://danbooru.donmai.us/users/new), just set
 
 Oh, and just in case you might use your account more later on, you might want to remember ***not*** to use the same login name on Danbooru as you do elsewhere, unless you're an exhibitionist!
 
-Filled out those two things? Great! It's time to [get your bot running](#starting-your-app)!
+### Gelbooru
 
-### Using Gelbooru
-
-## Starting your App
-
-## Heroku Settings
-
-### Deleting Your App
+I'll write this section soon!
