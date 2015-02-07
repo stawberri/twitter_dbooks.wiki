@@ -3,19 +3,16 @@ To create your own @_dbooks bot, you'll need a browser that can load multiple ta
 <!-- MarkdownTOC -->
 
 - [Heroku](#heroku)
-  - [App Name](#app-name)
-  - [Region](#region)
-  - [Env: DBOOKS](#env-dbooks)
+  - [Deployment](#deployment)
+    - [App Name](#app-name)
+    - [Region](#region)
+    - [Env: DBOOKS](#env-dbooks)
+  - [Launching](#launching)
 - [%tags](#%tags)
 - [Twitter](#twitter)
-  - [Existing Twitter App](#existing-twitter-app)
-  - [New Twitter App](#new-twitter-app)
-- [Danbooru Login Settings](#danbooru-login-settings)
-  - [Using Danbooru](#using-danbooru)
-  - [Using Gelbooru](#using-gelbooru)
-- [Starting your App](#starting-your-app)
-- [Heroku Settings](#heroku-settings)
-  - [Deleting Your App](#deleting-your-app)
+- [Image Catalog](#image-catalog)
+  - [Danbooru](#danbooru)
+  - [Gelbooru](#gelbooru)
 
 <!-- /MarkdownTOC -->
 
@@ -127,7 +124,7 @@ Note that you can't *just* edit your app's permissions. You also need to regener
   - **Unlimited API requests (as far as I know)**
   - *Tweet output isn't as polished*
 
-### Using Danbooru
+### Danbooru
 
 If you don't want to log in and you're okay with only being able to search for two tags, you're done!
 
