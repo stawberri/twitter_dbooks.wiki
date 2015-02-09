@@ -35,7 +35,7 @@ This is where Heroku will host your app. I don't know much about this, but I don
 
 This is where your bot's settings will go! You might notice that this is a rather small box, and you do have quite some stuff you'll be typing into it, so you might want to use a text editor to type up all of your settings first. Most of this guide is about important %tags you'll need to (or at least want to) set, so skip down to read it, then come back to learn how to launch your bot!
 
-### Launching
+## Launching on Heroku
 
 ![Edit Dynos](https://cloud.githubusercontent.com/assets/9897819/5611557/f2d29b70-947c-11e4-8caa-1fe7cd313edd.jpg)
 
@@ -136,4 +136,8 @@ Oh, and just in case you might use your account more later on, you might want to
 
 ### Gelbooru
 
-I'll write this section soon!
+If you know a site that uses Gelbooru's api, just set `%gelbooru:` to its homepage (root directory, without a file name). You don't need to include `http://` (but you would need to include `https://`). It should look like like `%gelbooru:gelbooru.com` or `%gelbooru:safebooru.org`.
+
+## Claim your bot
+
+Set your bot's `%owner:` to your twitter username or id number, and your bot will send you information via DMs! You'll also be able to send messages to it via DMs to tell it to do various things, and you can include the `%errors` %tag (note that it doesn't use a colon or a value) to receive error notifications via DMs as well
