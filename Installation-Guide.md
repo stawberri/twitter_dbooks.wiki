@@ -14,6 +14,7 @@ To create your own @_dbooks bot, you'll need a browser that can load multiple ta
   - [Danbooru](#danbooru)
   - [Gelbooru](#gelbooru)
 - [Claim your bot](#claim-your-bot)
+- [Tags](#tags)
 
 <!-- /MarkdownTOC -->
 
