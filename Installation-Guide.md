@@ -141,4 +141,8 @@ If you know a site that uses Gelbooru's api, just set `%gelbooru:` to its homepa
 
 ## Claim your bot
 
-Set your bot's `%owner:` to your twitter username or id number, and your bot will send you information via DMs! You'll also be able to send messages to it via DMs to tell it to do various things, and you can include the `%errors` %tag (note that it doesn't use a colon or a value) to receive error notifications via DMs as well
+Set your bot's `%owner:` to your twitter username or id number, and your bot will send you information via DMs! You'll also be able to send messages to it via DMs to tell it to do various things, and you can include the `%errors` %tag (note that it doesn't use a colon or a value) to receive error notifications via DMs as well.
+
+## Tags
+
+Finally, you set your search parameters by just including them with your %tags, without a `%` in front of them!
