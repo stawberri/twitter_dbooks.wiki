@@ -37,7 +37,7 @@ This is where Heroku will host your app. I don't know much about this, but I don
 
 This is where your bot's settings will go! You might notice that this is a rather small box, and you do have quite some stuff you'll be typing into it, so you might want to use a text editor to type up all of your settings first. Most of this guide is about important %tags you'll need to (or at least want to) set, so skip down to read it, then come back to learn how to launch your bot!
 
-## Launching on Heroku
+### Launch
 
 ![Edit Dynos](https://cloud.githubusercontent.com/assets/9897819/5611557/f2d29b70-947c-11e4-8caa-1fe7cd313edd.jpg)
 
