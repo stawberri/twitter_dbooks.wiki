@@ -7,7 +7,7 @@ To create your own @_dbooks bot, you'll need a browser that can load multiple ta
     - [App Name](#app-name)
     - [Region](#region)
     - [Env: DBOOKS](#env-dbooks)
-- [Launching on Heroku](#launching-on-heroku)
+  - [Launch](#launch)
 - [%tags](#%tags)
 - [Twitter](#twitter)
 - [Image Catalog](#image-catalog)
